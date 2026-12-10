@@ -13,8 +13,8 @@ load_dotenv()
 
 # Function to fetch a random meme from the meme API
 def get_meme():
-  # Make a GET request to the meme API endpoint
-  response = requests.get('https://meme-api.com/gimme')
+  # Make a GET request to the meme API endpoint (timeout so the bot never hangs)
+  response = requests.get('https://meme-api.com/gimme', timeout=10)
   # Parse the JSON response text into a Python dictionary
   json_data = json.loads(response.text)
   # Return the URL of the meme from the parsed data
